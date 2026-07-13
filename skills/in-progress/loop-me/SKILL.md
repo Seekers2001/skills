@@ -18,13 +18,15 @@ A **workflow** is the spec of one loop, made real. You run a workflow on a loop 
 A shared language, reached for only when a workflow calls for it — never a checklist. **Mandate nothing structural**: a workflow needs no AI, no checkpoint, and no schedule unless the grilling shows it does.
 
 - **Trigger** — what fires each run: an **event** (a new email, a new issue) or a **schedule** (every morning). Event-triggering is usually the more efficient.
+- **Outcome** — the observable state that ends a run successfully. State it so an implementer can distinguish success from “still running” without inventing judgment.
+- **Failure policy** — what happens when the outcome cannot be reached: stop, retry, or escalate. If retrying, cap attempts, time, or cost and name what happens when the cap is hit.
 - **Checkpoint** — a human-in-the-loop point where the user is asked to verify or decide. Some workflows have none and run autonomously; some use no AI at all.
 - **Push right** — defer the checkpoint as far as it will go. Do maximal work before involving the human, so they are asked once, late, with everything prepared.
 - **Brief** — what a checkpoint presents: a tight, decision-ready summary — what was produced, why, and a link down to the asset itself — never the raw output. The user reads a brief, not a draft. Speed of review is imperative.
 
 ## Definition of done
 
-A workflow spec is done when an implementer agent could build it without asking a single question. Grill until then; nothing is done while a question remains.
+A workflow spec is done when an implementer agent could build it without asking a single question, and each execution path makes clear when the run has succeeded, when it cannot continue, and what happens next. Grill until then; nothing is done while a question remains.
 
 ## The workspace
 
