@@ -12,6 +12,11 @@ The issue tracker and triage label vocabulary should have been provided to you �
 
 1. Explore the repo to understand the current state of the codebase, if you haven't already. Use the project's domain glossary vocabulary throughout the spec, and respect any ADRs in the area you're touching.
 
+   Identify any durable source decisions already produced by the work: a
+   `grill-with-docs` decision ledger, a Wayfinder map and its resolved decision
+   tickets, or other explicitly linked decision artifacts. Fetch the canonical
+   source rather than relying on a summary in the current conversation.
+
 2. Sketch out the seams at which you're going to test the feature. Existing seams should be preferred to new ones. Use the highest seam possible. If new seams are needed, propose them at the highest point you can. The fewer seams across the codebase, the better - the ideal number is one.
 
 Check with the user that these seams match their expectations.
@@ -27,6 +32,20 @@ The problem that the user is facing, from the user's perspective.
 ## Solution
 
 The solution to the problem, from the user's perspective.
+
+## Source Decisions
+
+Omit this section when no durable source decisions exist. Otherwise account for
+every `current` source decision using a link to its canonical record:
+
+- [<decision id and name>](<source link>) — covered by <the part of this spec
+  that carries it forward>.
+- [<decision id and name>](<source link>) — N/A: <why it does not apply to this
+  spec>.
+
+Reference rather than duplicate the source. Do not silently omit, weaken, or
+renumber a current decision. Revised, deferred, and superseded history stays in
+the source artifact and is not treated as current coverage.
 
 ## User Stories
 

@@ -30,6 +30,7 @@ Reach for it once a change has been talked through and the domain language is se
 
 - **Problem statement** — what is broken or missing, and why it's worth solving, in the project's own vocabulary.
 - **Solution** — the shape of the fix at a high level, before any implementation detail.
+- **Source decisions** — links to the current grill or Wayfinder decisions the spec carries forward, with an explicit reason for anything that does not apply.
 - **User stories** — an extensive, numbered list of the concrete behaviours the change must support, each one independently checkable.
 - **Implementation decisions** — the choices already settled during the conversation, so they aren't relitigated later.
 - **Testing decisions** — the seams the feature will be tested at, and what "done" looks like.
@@ -47,6 +48,7 @@ That matters for agentic development: a good interface gives tests something dur
 - It starts writing the spec instead of asking you a fresh round of questions.
 - It checks the seams with you before writing, and proposes as few as possible.
 - The spec comes back in your project's domain vocabulary, not generic boilerplate.
+- Every durable source decision is covered or explicitly marked not applicable; none is silently compressed away.
 
 ## Where it fits
 

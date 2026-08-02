@@ -126,3 +126,11 @@ User invokes with a map (URL or number). A ticket is **optional** — without on
 5. Add newly-surfaced tickets (create-then-wire); graduate any fog the answer has made specifiable, clearing each graduated patch from **Not yet specified** so it lives only as its new ticket. If the answer reveals a ticket — this one or another — sits beyond the destination, **rule it out of scope** rather than resolving it on the route. If the decision invalidates other parts of the map, update or delete those tickets.
 
 The user may run unblocked tickets in parallel, so expect other sessions to be editing the tracker concurrently.
+
+## Hand off the cleared map
+
+When the destination is a spec, pass the map and its linked, resolved decision
+tickets to `/to-spec` as its **source decisions**. Each ticket's tracker identity
+is already a stable reference, so do not assign it a second decision id or copy
+its resolution into a new ledger. The map remains the index and the ticket
+remains the one place where that decision lives.

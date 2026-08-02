@@ -14,7 +14,7 @@ The issue tracker and triage label vocabulary should have been provided to you �
 
 ### 1. Gather context
 
-Work from whatever is already in the conversation context. If the user passes a reference (a spec path, an issue number or URL) as an argument, fetch it and read its full body and comments.
+Work from whatever is already in the conversation context. If the user passes a reference (a spec path, an issue number or URL) as an argument, fetch it and read its full body and comments. When the source spec has a **Source Decisions** section, fetch those canonical records too; do not rely on the spec's one-line coverage gists alone.
 
 ### 2. Explore the codebase (optional)
 
@@ -37,6 +37,12 @@ Break the work into **tracer bullet** tickets.
 
 Give each ticket its **blocking edges** — the other tickets that must complete before it can start. A ticket with no blockers can start immediately.
 
+When the source has durable decision references, give each ticket the subset it
+implements. Across the complete ticket set, every current source decision must
+be covered by at least one ticket or explicitly marked N/A in the parent spec.
+Keep these as one-way links to canonical sources; do not copy the decisions into
+the tickets or maintain reverse links.
+
 **Wide refactors are the exception to vertical slicing.** A **wide refactor** is one mechanical change — rename a column, retype a shared symbol — whose **blast radius** fans across the whole codebase, so a single edit breaks thousands of call sites at once and no vertical slice can land green. Don't force it into a tracer bullet; sequence it as **expand–contract**. First expand: add the new form beside the old so nothing breaks. Then migrate the call sites over in batches sized by blast radius (per package, per directory), each batch its own ticket blocked by the expand, keeping CI green batch to batch because the old form still exists. Finally contract: delete the old form once no caller remains, in a ticket blocked by every migrate batch. When even the batches can't stay green alone, keep the sequence but let them share an integration branch that all block a final integrate-and-verify ticket — green is promised only there.
 
 ### 4. Quiz the user
@@ -51,6 +57,8 @@ Ask the user:
 
 - Does the granularity feel right? (too coarse / too fine)
 - Are the blocking edges correct — does each ticket only depend on tickets that genuinely gate it?
+- Does each source decision belong to the right ticket, with no current
+  decision missing from the complete set?
 - Should any tickets be merged or split further?
 
 Iterate until the user approves the breakdown.
@@ -70,6 +78,11 @@ Do NOT close or modify any parent issue.
 
 # <NN> — <Ticket title>
 
+**Parent spec:** <reference to the source spec, or omit when there is none>
+
+**Source decisions:** <linked decision ids/names this ticket implements, or
+omit when there are none>
+
 **What to build:** the end-to-end behaviour this ticket makes work, from the user's perspective — not a layer-by-layer implementation list.
 
 **Blocked by:** the numbers/titles of the tickets that gate this one, or "None — can start immediately".
@@ -86,6 +99,11 @@ Do NOT close or modify any parent issue.
 ## Parent
 
 A reference to the parent issue on the tracker (if the source was an existing issue, otherwise omit this section).
+
+## Source decisions
+
+- A reference to each canonical decision this ticket implements. Omit this
+  section when there are none.
 
 ## What to build
 

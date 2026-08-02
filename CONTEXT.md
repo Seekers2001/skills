@@ -15,6 +15,14 @@ _Avoid_: ticket (use only when quoting external systems that call them tickets, 
 **Decision ticket**:
 A `wayfinder` unit — a child **Issue** of a `wayfinder:map` holding a *question* whose resolution is a decision, not a slice of a build to execute. The **decision** qualifier is what keeps it distinct from an implementation ticket; `wayfinder` introduces the term, then uses "ticket".
 
+**Decision ledger**:
+The canonical artifact that preserves implementation-relevant answers from one `grill-with-docs` effort. Each record has a stable local identity and history; the ledger is one **Issue** on a real tracker or one markdown file alongside a local effort.
+_Avoid_: decision log, requirements dump
+
+**Source decision**:
+A current decision that constrains downstream work and is referenced from a spec or implementation issue. It is either a record in a **Decision ledger** or a resolved **Decision ticket**; downstream artifacts link to it rather than copying it.
+_Avoid_: copied decision, inherited context
+
 **Triage role**:
 A canonical state-machine label applied to an **Issue** during triage (e.g. `needs-triage`, `ready-for-afk`). Each role maps to a real label string in the **Issue tracker** via `docs/agents/triage-labels.md`.
 
@@ -23,6 +31,8 @@ A canonical state-machine label applied to an **Issue** during triage (e.g. `nee
 - An **Issue tracker** holds many **Issues**
 - An **Issue** carries one **Triage role** at a time
 - A **Decision ticket** is an **Issue** (a child of a `wayfinder:map`)
+- A **Decision ledger** contains stable decision records for one effort
+- A **Source decision** is referenced by downstream specs and implementation issues
 
 ## Flagged ambiguities
 
