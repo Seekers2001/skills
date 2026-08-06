@@ -1,8 +1,8 @@
 ## What it does
 
-`to-spec` turns the conversation you have just had into a **[spec](https://www.aihero.dev/ai-coding-dictionary/spec)**, and publishes it to your issue tracker as a single issue.
+`to-spec` turns the conversation you have just had into a structured **[spec](https://www.aihero.dev/ai-coding-dictionary/spec)**, and publishes it to your issue tracker as a single issue.
 
-It does not interview you. By the time you reach for it the deciding is already done, so it synthesises what is known — from the thread, from the codebase, from your `CONTEXT.md` and ADRs — rather than opening a fresh round of questions. The spec is a record of decisions already made, not a place where new ones get made.
+It does not interview you. By the time you reach for it the deciding is already done, so it synthesises what is known — from the thread, from the codebase, from your `CONTEXT.md` and ADRs — rather than opening a fresh round of questions. The spec starts with a **capability map** that keeps modules, interfaces, pages, actions, states, and cross-cutting rules at their proper levels before the detailed decisions begin.
 
 ## When to reach for it
 
@@ -27,6 +27,8 @@ The spec exists because context windows end. Everything you settled while [grill
 
 So it does not validate anything, and it does not decide anything. It captures what was decided, in your project's own vocabulary, so that a fresh session can pick the work up without you re-explaining it. Anything the spec asserts that you never actually said is a defect.
 
+The capability map is the low-resolution view of those decisions. For a user-facing product it shows entry point, modules or pages, then actions and states. For an internal change it shows capabilities, public interfaces, then observable behaviours and invariants. It makes the shape reviewable without flattening every field and rule into a user story.
+
 ## Seams before prose
 
 Before it writes a word, `to-spec` sketches the **seams** the feature will be tested at, and checks them with you. It prefers seams that already exist to new ones, and takes the highest seam it can — the ideal number across a change is one.
@@ -48,13 +50,13 @@ Often you should — the spec earns its step only on multi-session work. Where i
 The main map issue — `/to-spec #<map_issue>`, not the individual decision tickets. [wayfinder](https://aihero.dev/skills-wayfinder) produces decisions rather than deliverables, scattered across a map; `to-spec` is the step that collapses them into one buildable document. Looping the map straight into `/implement` throws that collapse away.
 
 **Is the spec for me to review, or is it just for the agent?**
-Mostly for the agent, and it reads that way — complete, dense, reference-heavy. The parts worth your eyes are the seams and the out-of-scope section, because those are the two places a wrong decision is cheapest to catch and most expensive to discover later. Reading the whole thing end to end is a real complaint people have, and there is no summary mode: the honest answer is that if the spec surprises you, the grilling was too shallow, not the spec too long.
+Mostly for the agent, and the detailed sections still read that way — complete, dense, reference-heavy. The parts worth your eyes are the capability map, the seams, and the out-of-scope section. The map lets you catch a module, page, action, or rule at the wrong level without reading every implementation decision; the other two expose where the build will be tested and where it must stop.
 
 **Do I keep the spec frozen once tickets start, or let the agent rewrite it?**
 Nothing keeps it in sync, so in practice it is a snapshot of what you knew at that moment, and it goes stale the first time implementation teaches you something. Treat it as throwaway once the work ships. The artifacts meant to outlive it are your `CONTEXT.md` and your ADRs — if something learned during implementation deserves to last, it belongs there, not in an edited spec.
 
 **My work is a refactor or a module boundary, not a feature. Does the template fit?**
-Less well, and this is a known limitation. The template leans hard on user stories, which is the wrong shape for architectural work — you end up writing stories nobody asked for around decisions that are really about interfaces and invariants. Lean on the implementation-decisions and testing-decisions sections instead, and let the durable architectural calls land as ADRs via [grill-with-docs](https://aihero.dev/skills-grill-with-docs) rather than trying to make the spec carry them.
+Yes. Use the capability map's non-UI branch: capability → public interface → observable behaviour or invariant. User stories are optional when there is no meaningful user actor, so an architectural spec can stay centred on interfaces, invariants, implementation decisions, and testing seams. Durable architectural calls still belong in ADRs via [grill-with-docs](https://aihero.dev/skills-grill-with-docs), rather than being duplicated in the spec.
 
 **Will it check the tracker for related work, or cite the ADRs it's respecting?**
 No to both. It reads and respects the ADRs covering the area it touches, but it doesn't link them, and it doesn't search the tracker for overlapping issues before drafting — so a spec can quietly duplicate work someone already filed. Search the tracker yourself first if the area is busy.
@@ -66,6 +68,8 @@ Very large specs can outgrow what a tracker issue will serve back cleanly, and t
 
 - It starts writing rather than asking you a fresh round of questions.
 - It puts the seams to you before it writes, and proposes as few as it can get away with.
+- Its capability map distinguishes modules and interfaces from pages, actions, states, and cross-cutting rules.
+- Its user stories cover distinct actor goals instead of repeating every field and requirement.
 - It comes back in your project's nouns, not generic product-management boilerplate.
 - Every decision in it is one you can remember making. Nothing was invented to fill a section.
 - The out-of-scope section has real things in it — the things you refused are usually the most useful lines on the page.
