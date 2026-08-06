@@ -1,10 +1,10 @@
 ---
 name: to-spec
-description: Turn the current conversation into a spec and publish it to the project issue tracker — no interview, just synthesis of what you've already discussed.
+description: Turn the current conversation into a structured spec and publish it to the project issue tracker — no interview, just synthesis of what you've already discussed.
 disable-model-invocation: true
 ---
 
-This skill takes the current conversation context and codebase understanding and produces a spec. Do NOT interview the user — just synthesize what you already know.
+This skill takes the current conversation context and codebase understanding and produces a structured spec. Do NOT interview the user — just synthesize what you already know.
 
 The issue tracker and triage label vocabulary should have been provided to you — run `/setup-matt-pocock-skills` if not.
 
@@ -16,7 +16,16 @@ The issue tracker and triage label vocabulary should have been provided to you �
 
 Check with the user that these seams match their expectations.
 
-3. Write the spec using the template below, then publish it to the project issue tracker. Apply the `ready-for-agent` triage label - no need for additional triage.
+3. Build the capability map before writing the detailed sections:
+
+- For user-facing work, map navigation or entry point → module or page → action, view, filter, or state.
+- For service or architectural work, map capability → public interface → observable behaviour or invariant.
+- Keep the levels explicit. A container, page, action, status, permission, and cross-cutting rule are different kinds of thing and must not appear as peer modules.
+- Include only capabilities already established in the conversation or codebase. A gap stays a named gap; the map is not permission to design new scope.
+
+The map is complete when every established functional requirement has one obvious home, and no later section introduces a capability that the map does not show.
+
+4. Write the spec using the template below, then publish it to the project issue tracker. Use only the sections the work earns; never invent content to fill the template. Apply the `ready-for-agent` triage label - no need for additional triage.
 
 <spec-template>
 
@@ -28,9 +37,24 @@ The problem that the user is facing, from the user's perspective.
 
 The solution to the problem, from the user's perspective.
 
+## Capability Map
+
+An at-a-glance hierarchy of what will exist when the work is done. Choose the representation that matches the work:
+
+- User-facing product: entry point or navigation → module or page → actions, views, filters, and states.
+- Service or architectural change: capability → public interface → observable behaviours and invariants.
+
+Label the levels where their kind is not obvious. Keep permissions, audit, retention, security, and other cross-cutting rules out of the feature hierarchy; capture them under Functional Requirements instead.
+
+## Functional Requirements
+
+Group requirements under the top-level capabilities from the map. Describe externally observable behaviour, not implementation tasks. Keep requirements at a consistent level of granularity, and put cross-cutting rules in their own subsection rather than presenting them as features.
+
+When the work has a workflow or lifecycle, include the sequence, states, transition owner, preconditions, and result. When multiple roles are involved, include their read, write, approval, and visibility boundaries.
+
 ## User Stories
 
-A LONG, numbered list of user stories. Each user story should be in the format of:
+A numbered list of distinct actor goals and important boundary behaviours. Each user story should be in the format of:
 
 1. As an <actor>, I want a <feature>, so that <benefit>
 
@@ -38,7 +62,7 @@ A LONG, numbered list of user stories. Each user story should be in the format o
 1. As a mobile bank customer, I want to see balance on my accounts, so that I can make better informed decisions about my spending
 </user-story-example>
 
-This list of user stories should be extremely extensive and cover all aspects of the feature.
+Coverage matters; length does not. Do not create a separate story merely to restate every field, state, metric, technical decision, or functional requirement. If the work has no meaningful user actor, omit this section and let the capability map, functional requirements, and implementation decisions carry the spec.
 
 ## Implementation Decisions
 
