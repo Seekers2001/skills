@@ -12,13 +12,29 @@ The issue tracker and triage label vocabulary should have been provided to you â
 
 1. Explore the repo to understand the current state of the codebase, if you haven't already. Use the project's domain glossary vocabulary throughout the spec, and respect any ADRs in the area you're touching.
 
+   If the input is a Wayfinder map, fetch the map and the full resolution of
+   each linked decision ticket. Keep the map's tracker identity as the source
+   reference; do not renumber or copy its tickets into a new artifact set.
+
 2. Sketch out the seams at which you're going to test the feature. Existing seams should be preferred to new ones. Use the highest seam possible. If new seams are needed, propose them at the highest point you can. The fewer seams across the codebase, the better - the ideal number is one.
 
 Check with the user that these seams match their expectations.
 
 3. Write the spec using the template below, then publish it to the project issue tracker. Apply the `ready-for-agent` triage label - no need for additional triage.
 
+   When the source is a local Wayfinder map at
+   `.scratch/<effort>/map.md`, publish the spec as
+   `.scratch/<effort>/spec.md` rather than creating another feature directory.
+   When the source is a map on a real tracker, retain a linked **Source map**
+   section. After publishing, add the spec link to the map's **Delivery**
+   section so navigation works in both directions without duplicating content.
+
 <spec-template>
+
+## Source map
+
+A reference to the Wayfinder map this spec delivers, when one exists. Omit
+this section for specs that did not originate from a map.
 
 ## Problem Statement
 

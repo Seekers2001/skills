@@ -43,6 +43,11 @@ The whole map at low resolution, loaded once per session. Open tickets are **not
 
 - [<closed ticket title>](link) — <one-line gist of the answer>
 
+## Delivery
+
+<!-- filled when the destination is reached: link to the spec, final decision,
+or other artifact this map handed off to. The map stays the top-level index. -->
+
 ## Not yet specified
 
 <!-- see "Fog of war": in-scope fog you can't ticket yet; graduates as the frontier advances -->
@@ -126,3 +131,16 @@ User invokes with a map (URL or number). A ticket is **optional** — without on
 5. Add newly-surfaced tickets (create-then-wire); graduate any fog the answer has made specifiable, clearing each graduated patch from **Not yet specified** so it lives only as its new ticket. If the answer reveals a ticket — this one or another — sits beyond the destination, **rule it out of scope** rather than resolving it on the route. If the decision invalidates other parts of the map, update or delete those tickets.
 
 The user may run unblocked tickets in parallel, so expect other sessions to be editing the tracker concurrently.
+
+## Hand off a cleared map
+
+When the destination is a spec, pass the map itself to `/to-spec`. The map is
+the effort's top-level index: its decision tickets keep their tracker identities,
+and the resulting spec links back to the map instead of inventing a second set
+of ids or copying the resolutions.
+
+After `/to-spec` publishes the spec, its reference belongs in the map's
+**Delivery** section. On the local-markdown tracker, keep the whole chain under
+the map's existing `.scratch/<effort>/` directory; the spec is `spec.md` and
+the later implementation tickets stay under that same effort's `issues/`
+directory.
