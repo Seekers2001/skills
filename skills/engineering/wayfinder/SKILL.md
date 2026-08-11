@@ -50,6 +50,10 @@ The whole map at low resolution, loaded once per session. Open tickets are **not
 ## Out of scope
 
 <!-- see "Out of scope": work ruled beyond the destination; closed, never graduates -->
+
+## Outcome and handoff
+
+<!-- filled only when the map closes: one-line reconciliation with the Destination, plus a link to the durable output or next workflow. Point; do not duplicate. -->
 ```
 
 ### Tickets
@@ -124,5 +128,6 @@ User invokes with a map (URL or number). A ticket is **optional** — without on
 3. Resolve it — **zoom as needed**: fetch the full body of any related or closed ticket on demand; invoke the skills the `## Notes` block names. If in doubt, use `/grilling` and `/domain-modeling`.
 4. Record the resolution: post the answer as a **resolution comment**, **close** the issue, and **append a context pointer** to the map's Decisions-so-far.
 5. Add newly-surfaced tickets (create-then-wire); graduate any fog the answer has made specifiable, clearing each graduated patch from **Not yet specified** so it lives only as its new ticket. If the answer reveals a ticket — this one or another — sits beyond the destination, **rule it out of scope** rather than resolving it on the route. If the decision invalidates other parts of the map, update or delete those tickets.
+6. Reconcile the map before stopping. Close it only when **every direct child ticket is closed**, **Not yet specified contains no remaining in-scope fog**, and the accumulated decisions satisfy the **Destination**. If any condition fails, keep the map open: create a precise decision ticket, leave the unresolved fog visible, or revise the Destination with the user. If all three pass, fill **Outcome and handoff** with a one-line reconciliation and a link to the durable output or next workflow, then close the map. Do not copy the decisions into this section or create the next artifact automatically.
 
 The user may run unblocked tickets in parallel, so expect other sessions to be editing the tracker concurrently.
