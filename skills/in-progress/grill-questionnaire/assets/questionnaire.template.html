@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Grill questionnaire</title>
+    <style>
+      :root { color-scheme: light; font-family: Inter, ui-sans-serif, system-ui, sans-serif; color: #172033; background: #f5f7fb; }
+      body { margin: 0; }
+      main { max-width: 820px; margin: 0 auto; padding: 48px 20px 72px; }
+      header { margin-bottom: 28px; }
+      h1 { margin: 0 0 10px; font-size: clamp(2rem, 6vw, 3rem); line-height: 1.05; }
+      p { line-height: 1.55; }
+      .question { margin: 18px 0; padding: 24px; border: 1px solid #d8dfeb; border-radius: 16px; background: #fff; }
+      legend { padding: 0; font-size: 1.1rem; font-weight: 700; }
+      .why, .detail { color: #536174; font-size: .94rem; }
+      .options { display: grid; gap: 10px; margin: 18px 0; }
+      .option { display: grid; grid-template-columns: auto 1fr; gap: 8px 12px; align-items: start; padding: 12px; border: 1px solid #d8dfeb; border-radius: 10px; cursor: pointer; }
+      .option:has(input:checked) { border-color: #3767e6; background: #f0f4ff; }
+      .option span { grid-column: 2; }
+      .badge { margin-left: 8px; padding: 2px 7px; border-radius: 999px; color: #154d24; background: #dff7df; font-size: .75rem; font-weight: 700; }
+      button { border: 0; border-radius: 9px; padding: 10px 14px; background: #3767e6; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+      button.secondary { margin-top: 4px; background: #edf1f8; color: #26364f; }
+      textarea, input[type="text"] { box-sizing: border-box; width: 100%; margin-top: 8px; padding: 10px; border: 1px solid #b9c5d7; border-radius: 8px; font: inherit; }
+      textarea { min-height: 76px; resize: vertical; }
+      .other, .rationale { margin-top: 16px; }
+      .actions { position: sticky; bottom: 0; display: flex; justify-content: space-between; gap: 16px; margin-top: 28px; padding: 16px; border: 1px solid #d8dfeb; border-radius: 14px; background: rgba(255, 255, 255, .94); backdrop-filter: blur(8px); }
+      .status { margin: 0; color: #536174; }
+      @media (max-width: 560px) { main { padding-top: 28px; } .actions { align-items: stretch; flex-direction: column; } }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1 id="title"></h1>
+        <p id="purpose"></p>
+        <p class="why">Choose the best answer for now. You can add context in the rationale field. The page stays on this computer until you download and share the answer file.</p>
+      </header>
+      <form id="questionnaire" novalidate></form>
+      <section class="actions" aria-live="polite">
+        <p class="status" id="status">Answer every question, then download your answers.</p>
+        <button type="button" id="download">Download answers</button>
+      </section>
+    </main>
+    <script id="questionnaire-data" type="application/json">__QUESTIONNAIRE_JSON__</script>
+    <script>
+      const data = JSON.parse(document.getElementById("questionnaire-data").textContent);
+      const form = document.getElementById("questionnaire");
+      document.title = data.title;
+      document.getElementById("title").textContent = data.title;
+      document.getElementById("purpose").textContent = data.purpose;
+
+      function textElement(tag, text, className) {
+        const element = document.createElement(tag);
+        element.textContent = text;
+        if (className) element.className = className;
+        return element;
+      }
+
+      for (const question of data.questions) {
+        const fieldset = document.createElement("fieldset");
+        fieldset.className = "question";
+        fieldset.dataset.questionId = question.id;
+        fieldset.append(textElement("legend", question.title));
+        if (question.why) fieldset.append(textElement("p", question.why, "why"));
+
+        const options = document.createElement("div");
+        options.className = "options";
+        for (const option of question.options) {
+          const label = document.createElement("label");
+          label.className = "option";
+          const input = document.createElement("input");
+          input.type = "radio";
+          input.name = question.id;
+          input.value = option.id;
+          label.append(input);
+          const optionTitle = textElement("strong", option.label);
+          if (option.id === question.recommended) optionTitle.append(textElement("span", "Recommended", "badge"));
+          label.append(optionTitle);
+          if (option.detail) label.append(textElement("span", option.detail, "detail"));
+          options.append(label);
+        }
+        fieldset.append(options);
+
+        const useRecommendation = document.createElement("button");
+        useRecommendation.type = "button";
+        useRecommendation.className = "secondary";
+        useRecommendation.textContent = "Use recommended option";
+        useRecommendation.addEventListener("click", () => {
+          const input = fieldset.querySelector(`input[value="${CSS.escape(question.recommended)}"]`);
+          if (input) input.checked = true;
+        });
+        fieldset.append(useRecommendation);
+
+        const other = document.createElement("div");
+        other.className = "other";
+        const otherLabel = textElement("label", "Other answer");
+        const otherInput = document.createElement("input");
+        otherInput.type = "text";
+        otherInput.name = `${question.id}-other`;
+        otherInput.placeholder = "Write a different option if none fit";
+        otherLabel.append(otherInput);
+        other.append(otherLabel);
+        fieldset.append(other);
+
+        const rationale = document.createElement("div");
+        rationale.className = "rationale";
+        const rationaleLabel = textElement("label", "Rationale or constraints (optional)");
+        const rationaleInput = document.createElement("textarea");
+        rationaleInput.name = `${question.id}-rationale`;
+        rationaleInput.placeholder = "What should the agent keep in mind?";
+        rationaleLabel.append(rationaleInput);
+        rationale.append(rationaleLabel);
+        fieldset.append(rationale);
+        form.append(fieldset);
+      }
+
+      function answerFor(question) {
+        const selected = form.querySelector(`input[name="${CSS.escape(question.id)}"]:checked`);
+        const other = form.elements.namedItem(`${question.id}-other`).value.trim();
+        const rationale = form.elements.namedItem(`${question.id}-rationale`).value.trim();
+        const selectedOption = question.options.find((option) => option.id === selected?.value);
+        return { selectedOption, other, rationale };
+      }
+
+      function markdownEscape(value) {
+        return value.replaceAll("\\r\\n", "\\n").replaceAll("\\r", "\\n").trim();
+      }
+
+      document.getElementById("download").addEventListener("click", () => {
+        const unanswered = data.questions.filter((question) => {
+          const answer = answerFor(question);
+          return !answer.selectedOption && !answer.other;
+        });
+        const status = document.getElementById("status");
+        if (unanswered.length) {
+          status.textContent = `Please answer ${unanswered.length} remaining question${unanswered.length === 1 ? "" : "s"}.`;
+          unanswered[0] && form.querySelector(`[data-question-id="${CSS.escape(unanswered[0].id)}"]`).scrollIntoView({ behavior: "smooth", block: "center" });
+          return;
+        }
+
+        const lines = [`# ${data.title} answers`, "", `> Completed locally: ${new Date().toLocaleString()}`, ""];
+        for (const question of data.questions) {
+          const answer = answerFor(question);
+          lines.push(`## ${question.title}`, "");
+          lines.push(`**Decision:** ${markdownEscape(answer.other || answer.selectedOption.label)}`, "");
+          if (answer.rationale) lines.push(`**Rationale:** ${markdownEscape(answer.rationale)}`, "");
+        }
+        const blob = new Blob([lines.join("\\n") + "\\n"], { type: "text/markdown;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = data.exportFilename || "grill-questionnaire-answers.md";
+        document.body.append(link);
+        link.click();
+        link.remove();
+        URL.revokeObjectURL(url);
+        status.textContent = "Downloaded. Attach the Markdown file or give its path to the agent.";
+      });
+    </script>
+  </body>
+</html>

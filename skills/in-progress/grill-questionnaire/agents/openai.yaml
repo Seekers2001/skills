@@ -1,0 +1,5 @@
+interface:
+  display_name: "Grill Questionnaire"
+  short_description: "Answer a batch of grilling decisions in a local form"
+policy:
+  allow_implicit_invocation: false
